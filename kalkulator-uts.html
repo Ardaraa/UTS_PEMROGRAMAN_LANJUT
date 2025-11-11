@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjumlahan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: #5dced8;
+            padding: 50px 60px;
+            width: 540px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #000;
+            margin-bottom: 40px;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            color: #000;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 3px solid #3ba9b8;
+            background: transparent;
+            font-size: 28px;
+            color: #fff;
+            outline: none;
+        }
+
+        input[type="number"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        input[type="text"] {
+            color: #fff;
+            cursor: default;
+        }
+
+        /* Hapus spinner pada input number */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Penjumlahan</h1>
+        
+        <div class="input-group">
+            <label for="nilai1">Nilai Pertama :</label>
+            <input type="number" id="nilai1" value="">
+        </div>
+
+        <div class="input-group">
+            <label for="nilai2">Nilai ke dua:</label>
+            <input type="number" id="nilai2" value="">
+        </div>
+
+        <div class="input-group">
+            <label for="hasil">Hasil :</label>
+            <input type="text" id="hasil" readonly value="">
+        </div>
+    </div>
+
+    <script>
+        // Ambil elemen input
+        const nilai1Input = document.getElementById('nilai1');
+        const nilai2Input = document.getElementById('nilai2');
+        const hasilInput = document.getElementById('hasil');
+
+        // Fungsi untuk menghitung hasil
+        function hitungHasil() {
+            const nilai1 = parseFloat(nilai1Input.value);
+            const nilai2 = parseFloat(nilai2Input.value);
+            
+            // Cek apakah kedua nilai sudah diisi
+            if (!isNaN(nilai1) && !isNaN(nilai2)) {
+                const hasil = nilai1 + nilai2;
+                hasilInput.value = hasil;
+            } else {
+                hasilInput.value = '';
+            }
+        }
+
+        // Event listener untuk input nilai pertama
+        nilai1Input.addEventListener('input', hitungHasil);
+
+        // Event listener untuk input nilai kedua
+        nilai2Input.addEventListener('input', hitungHasil);
+    </script>
+</body>
+</html>
